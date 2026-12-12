@@ -2,16 +2,16 @@ package cl.duoc.proyectoet.model;
 
 import java.time.LocalDateTime;
 
-public abstract class Pedido {
+public abstract class Pedido implements IEtiquetable{
     // atributos
     private String codigo;
     private String nombreVariedad;
     private String origen;
     private int intensidad;
     private String estado;
-    private final LocalDateTime fechaCreacion;
+    private final String fechaCreacion;
     private Cliente cliente;
-    private Boolean DescuentoAplicado;
+    private Boolean descuentoAplicado;
 
     //getter
 
@@ -30,14 +30,14 @@ public abstract class Pedido {
     public String getEstado() {
         return estado;
     }
-    public LocalDateTime getFechaCreacion() {
+    public String getFechaCreacion() {
         return fechaCreacion;
     }
     public Cliente getCliente() {
         return cliente;
     }
-    public Boolean getDescuentoAplicado() {
-        return DescuentoAplicado;
+    public Boolean IsdescuentoAplicado() {
+        return descuentoAplicado;
     }
 
     //setter
@@ -87,17 +87,17 @@ public abstract class Pedido {
     }
 
     public void setDescuentoAplicado(Boolean descuentoAplicado) {
-        DescuentoAplicado = descuentoAplicado;
+        this.descuentoAplicado = descuentoAplicado;
     }
 
     public Pedido(String codigo, String nombreVariedad, String origen, int intensidad,  Cliente cliente)
             throws ValidacionException {
         this.setCodigo(codigo);
         this.setNombreVariedad(nombreVariedad);
-        this.setOrigen(origen);
+        //this.setOrigen(origen);
         this.setIntensidad(intensidad);
         //this.estado = Estado.RECIBIDO
-        this.fechaCreacion = LocalDateTime.now();
+        this.fechaCreacion = LocalDateTime.now().toString();
         this.setCliente(cliente);
         //this.descuentoAplicado = false;
     }
