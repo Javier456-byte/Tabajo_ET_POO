@@ -36,7 +36,7 @@ public abstract class Pedido implements IEtiquetable{
     public Cliente getCliente() {
         return cliente;
     }
-    public Boolean IsdescuentoAplicado() {
+    public Boolean isDescuentoAplicado() {
         return descuentoAplicado;
     }
 
@@ -94,12 +94,12 @@ public abstract class Pedido implements IEtiquetable{
             throws ValidacionException {
         this.setCodigo(codigo);
         this.setNombreVariedad(nombreVariedad);
-        //this.setOrigen(origen);
+        this.setOrigen(origen);
         this.setIntensidad(intensidad);
         //this.estado = Estado.RECIBIDO
         this.fechaCreacion = LocalDateTime.now().toString();
         this.setCliente(cliente);
-        //this.descuentoAplicado = false;
+        this.descuentoAplicado = false;
     }
 
     // metodos
