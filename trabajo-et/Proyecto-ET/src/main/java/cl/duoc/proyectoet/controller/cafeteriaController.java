@@ -8,6 +8,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
 
 public class cafeteriaController {
 
@@ -38,14 +39,17 @@ public class cafeteriaController {
     public Spinner<Integer> spnIntensidad;
     public ComboBox<String> cmbTipoCafe;
     //cafe grano
+    @FXML public GridPane panelGrano;
     @FXML public TextField txtPesoGramos;
     @FXML public ComboBox<String> cmbTueste;
 
     //cafe molido
+    @FXML public GridPane panelMolido;
     @FXML public TextField txtCantidadBolsas;
     @FXML public ComboBox<String> cmbMolienda;
 
     //cafe capsula
+    @FXML public GridPane panelCapsulas;
     @FXML public TextField txtCantidadCajas;
     @FXML public ComboBox<String> cmbCompatibilidad;
 
@@ -62,9 +66,9 @@ public class cafeteriaController {
     @FXML public Label lblMensaje;
 
 
+
     //accion pedido
-    public void onCambiarTipoCafe(ActionEvent actionEvent) {
-    }
+
     public void onRegistrarPedido(ActionEvent actionEvent) {
     }
     public void onLimpiarPedido(ActionEvent actionEvent) {
@@ -145,7 +149,23 @@ public class cafeteriaController {
         txtEmail.clear();
     }
 
+    //acciones del pedido
+    public void onCambiarTipoCafe(ActionEvent actionEvent) {
+        String tipo = cmbTipoCafe.getValue();
 
+        boolean grano = "Grano".equals(tipo);
+        boolean molido = "Molido".equals(tipo);
+        boolean capsula = "Capsula".equals(tipo);
+
+        panelGrano.setVisible(grano);
+        panelGrano.setManaged(grano);
+
+        panelMolido.setVisible(molido);
+        panelMolido.setManaged(molido);
+
+        panelCapsulas.setVisible(capsula);
+        panelCapsulas.setManaged(capsula);
+    }
 
 
 
