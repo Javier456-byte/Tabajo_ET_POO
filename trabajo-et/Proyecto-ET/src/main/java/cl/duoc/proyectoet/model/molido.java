@@ -1,14 +1,14 @@
 package cl.duoc.proyectoet.model;
 
-public class Molido extends Pedido {
+public class molido extends Pedido {
     // atributos
     private int cantidadBolsas;
     private String molienda;
 
-    private static int PRECIO_BOLSA = 8500;
-    private static int RECARGO_ESPRESSO = 1200;
-    private static int RECARGO_MOKA = 600;
-    private static double DESCUENTO = 0.10;
+    private static int precioBolsa = 8500;
+    private static int recargoEspresso = 1200;
+    private static int recargoMoka = 600;
+    private static double descuento = 0.10;
 
     // getters
     public int getCantidadBolsas() {
@@ -31,12 +31,12 @@ public class Molido extends Pedido {
         if (molienda == null || molienda.trim().isEmpty()) {
             throw new ValidacionException("la molienda no puede estar vacía");
         }
-        String m = molienda.trim();
-        if (!m.equalsIgnoreCase("Espresso") && !m.equalsIgnoreCase("Filtrado")
-                && !m.equalsIgnoreCase("Prensa Francesa") && !m.equalsIgnoreCase("Moka")) {
+        String molid = molienda.trim();
+        if (!molid.equalsIgnoreCase("Espresso") && !molid.equalsIgnoreCase("Filtrado")
+                && !molid.equalsIgnoreCase("Prensa Francesa") && !molid.equalsIgnoreCase("Moka")) {
             throw new ValidacionException("Molienda debe ser: Espresso, Filtrado, Prensa Francesa, Moka");
         }
-        String lower = m.toLowerCase();
+        String lower = molid.toLowerCase();
         switch (lower) {
             case "espresso": this.molienda = "espresso"; break;
             case "filtrado": this.molienda = "filtrado"; break;
@@ -47,7 +47,7 @@ public class Molido extends Pedido {
     }
 
     // constructor
-    public Molido(String codigo, String nombreVariedad, String origen, int intensidad,
+    public molido(String codigo, String nombreVariedad, String origen, int intensidad,
                   Cliente cliente, int cantidadBolsas, String molienda) throws ValidacionException {
         super(codigo, nombreVariedad, origen, intensidad, cliente);
         this.setCantidadBolsas(cantidadBolsas);
@@ -57,12 +57,12 @@ public class Molido extends Pedido {
     // metodos
     @Override
     public int calcularPrecioTotal() {
-        int base = cantidadBolsas * PRECIO_BOLSA;
+        int base = cantidadBolsas * precioBolsa;
         int recargo = 0;
-        if ("espresso".equals(molienda)) recargo = RECARGO_ESPRESSO;
-        else if ("moka".equals(molienda)) recargo = RECARGO_MOKA;
+        if ("espresso".equals(molienda)) recargo = recargoEspresso;
+        else if ("moka".equals(molienda)) recargo = recargoMoka;
         int total = base + recargo;
-        return isDescuentoAplicado() ? (int) Math.round(total * (1 - DESCUENTO)) : total;
+        return isDescuentoAplicado() ? (int) Math.round(total * (1 - descuento)) : total;
     }
 
     @Override
