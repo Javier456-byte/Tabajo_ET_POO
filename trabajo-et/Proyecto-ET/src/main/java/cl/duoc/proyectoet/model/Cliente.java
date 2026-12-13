@@ -77,7 +77,7 @@ public class Cliente {
     @Override
     public String toString() {
         return "Cliente: " +
-                "rut= " + rut +
-                ", nombreCompleto='" + nombreCompleto;
+                "rut: " + rut +
+                ", nombreCompleto:" + nombreCompleto;
     }
 }
