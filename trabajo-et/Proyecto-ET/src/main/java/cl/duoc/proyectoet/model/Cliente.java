@@ -73,4 +73,11 @@ public class Cliente {
         this.setTelefono(telefono);
         this.setEmail(email);
     }
+
+    @Override
+    public String toString() {
+        return "Cliente: " +
+                "rut= " + rut +
+                ", nombreCompleto='" + nombreCompleto;
+    }
 }
