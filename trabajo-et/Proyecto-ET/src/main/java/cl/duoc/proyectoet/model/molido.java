@@ -56,7 +56,7 @@ public class molido extends Cafe {
 
     // metodos
     @Override
-    public int calcularPrecioTotal() {
+    public int calcularPrecioBase() {
         int base = cantidadBolsas * precioBolsa;
         int recargo = 0;
         if ("espresso".equals(molienda)) recargo = recargoEspresso;
