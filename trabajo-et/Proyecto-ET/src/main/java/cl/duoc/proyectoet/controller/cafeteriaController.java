@@ -59,6 +59,7 @@ public class cafeteriaController {
     @FXML public TableColumn<pedido, String> colPedEstado;
     @FXML public TableColumn<pedido, Integer> colPedTotal;
     @FXML public TextArea txtResumenPedido;
+    @FXML public Label lblMensaje;
 
 
     //accion pedido
@@ -110,8 +111,46 @@ public class cafeteriaController {
     }
 
     //acciones de clientes
-    public void onGuardarCliente(ActionEvent actionEvent) {
+    public void onGuardarCliente(ActionEvent actionEvent) throws ValidacionException {
+        try {
+            String rut = txtRut.getText();
+            String nombre = txtNombreCliente.getText();
+            String email = txtEmail.getText();
+
+            int telefono;
+            try {
+                telefono = Integer.parseInt(txtTelefono.getText().trim());
+            } catch (NumberFormatException e ){
+                throw new ValidacionException("el telefono de ser solo de numeros");
+            }
+
+            Cliente clienteNuevo = new Cliente(rut, nombre, telefono, email);
+
+            boolean existe = listaClientes.stream().anyMatch(c -> c.getRut().equalsIgnoreCase(clienteNuevo.getRut()));
+
+            if(existe){
+                throw new ValidacionException("ya hay un cliente con este rut" + rut);
+            }
+            listaClientes.add(clienteNuevo);
+            onLimpiarCliente();
+            mostrarMensaje("cliente registrado" , false);
+        }catch (ValidacionException e){
+            mostrarMensaje(e.getMessage(), true);
+        }
+
     }
     public void onLimpiarCliente(ActionEvent actionEvent) {
+    }
+
+
+
+
+
+    //mostrar los mensajes
+    private void mostrarMensaje(String texto, boolean error){
+        lblMensaje.setText(texto);
+        lblMensaje.setStyle(error
+                ? "-fx-text-fill: #C62828; -fx-font-weight: bold;"
+                : "-fx-text-fill: #2E7D32; -fx-font-weight: bold;");
     }
 }
