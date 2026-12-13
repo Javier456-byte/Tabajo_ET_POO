@@ -1,5 +1,7 @@
 package cl.duoc.proyectoet.model;
 
+import java.util.List;
+
 public class molido extends Cafe {
     // atributos
     private int cantidadBolsas;
@@ -8,15 +10,17 @@ public class molido extends Cafe {
     private static int precioBolsa = 8500;
     private static int recargoEspresso = 1200;
     private static int recargoMoka = 600;
-    private static double descuento = 0.10;
+    private static List<String> moliendaValida = List.of("espresso", "filtrado", "prensa francesa", "moka");
 
     // getters
     public int getCantidadBolsas() {
         return cantidadBolsas;
     }
-
     public String getMolienda() {
         return molienda;
+    }
+    public static List<String> getMoliendaValida() {
+        return moliendaValida;
     }
 
     // setters
@@ -32,24 +36,16 @@ public class molido extends Cafe {
             throw new ValidacionException("la molienda no puede estar vacía");
         }
         String molid = molienda.trim();
-        if (!molid.equalsIgnoreCase("Espresso") && !molid.equalsIgnoreCase("Filtrado")
-                && !molid.equalsIgnoreCase("Prensa Francesa") && !molid.equalsIgnoreCase("Moka")) {
-            throw new ValidacionException("Molienda debe ser: Espresso, Filtrado, Prensa Francesa, Moka");
+        if (!moliendaValida.contains(molid)) {
+            throw new ValidacionException("Molienda debe ser: espresso, filtrado, prensa francesa, moka");
         }
-        String lower = molid.toLowerCase();
-        switch (lower) {
-            case "espresso": this.molienda = "espresso"; break;
-            case "filtrado": this.molienda = "filtrado"; break;
-            case "prensa francesa": this.molienda = "prensa francesa"; break;
-            case "moka": this.molienda = "moka"; break;
-            default: this.molienda = lower;
-        }
+        this.molienda = molid;
     }
 
     // constructor
-    public molido(String codigo, String nombreVariedad, String origen, int intensidad,
-                  Cliente cliente, int cantidadBolsas, String molienda) throws ValidacionException {
-        super(codigo, nombreVariedad, origen, intensidad, cliente);
+    public molido(String nombreVariedad, String origen, int intensidad,
+                  int cantidadBolsas, String molienda) throws ValidacionException {
+        super(nombreVariedad, origen, intensidad);
         this.setCantidadBolsas(cantidadBolsas);
         this.setMolienda(molienda);
     }
@@ -57,12 +53,14 @@ public class molido extends Cafe {
     // metodos
     @Override
     public int calcularPrecioBase() {
-        int base = cantidadBolsas * precioBolsa;
-        int recargo = 0;
-        if ("espresso".equals(molienda)) recargo = recargoEspresso;
-        else if ("moka".equals(molienda)) recargo = recargoMoka;
-        int total = base + recargo;
-        return isDescuentoAplicado() ? (int) Math.round(total * (1 - descuento)) : total;
+        int base = cantidadBolsas + precioBolsa;
+        int recargoPorBolsa = 0;
+        if("Espresso".equals(molienda)){
+            recargoPorBolsa = recargoEspresso;
+        } else if ("Moka".equals(molienda)) {
+            recargoPorBolsa = recargoMoka;
+        }
+        return base + (recargoPorBolsa * cantidadBolsas);
     }
 
     @Override
@@ -77,7 +75,7 @@ public class molido extends Cafe {
 
     @Override
     public String generarEtiqueta() {
-        return "Café Molido - " + getNombreVariedad() + " - " + molienda;
+        return "Café Molido - " + estimarMinutosPreparacion() + " - " + molienda;
     }
 
     @Override
