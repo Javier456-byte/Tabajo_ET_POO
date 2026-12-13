@@ -1,8 +1,6 @@
 package cl.duoc.proyectoet.controller;
 
-import cl.duoc.proyectoet.model.Cafe;
-import cl.duoc.proyectoet.model.Cliente;
-import cl.duoc.proyectoet.model.pedido;
+import cl.duoc.proyectoet.model.*;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -63,12 +61,6 @@ public class cafeteriaController {
     @FXML public TextArea txtResumenPedido;
 
 
-    //acciones de clientes
-    public void onGuardarCliente(ActionEvent actionEvent) {
-    }
-    public void onLimpiarCliente(ActionEvent actionEvent) {
-    }
-
     //accion pedido
     public void onCambiarTipoCafe(ActionEvent actionEvent) {
     }
@@ -108,6 +100,18 @@ public class cafeteriaController {
     private void configurarControles(){
         cmbCliente.setItems(listaClientes);
         cmbOrigen.setItems(FXCollections.observableArrayList(Cafe.getOrgienesValidos()));
-        
+        cmbTipoCafe.setItems(FXCollections.observableArrayList("Grano", "Molido", "Capsula"));
+        cmbTueste.setItems(FXCollections.observableArrayList(Grano.getTuesteValido()));
+        cmbMolienda.setItems(FXCollections.observableArrayList(molido.getMoliendaValida()));
+        cmbCompatibilidad.setItems(FXCollections.observableArrayList(capsulas.getCompatibilidadValida()));
+
+        spnIntensidad.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 10, 5));
+
+    }
+
+    //acciones de clientes
+    public void onGuardarCliente(ActionEvent actionEvent) {
+    }
+    public void onLimpiarCliente(ActionEvent actionEvent) {
     }
 }
