@@ -137,9 +137,12 @@ public class cafeteriaController {
         }catch (ValidacionException e){
             mostrarMensaje(e.getMessage(), true);
         }
-
     }
     public void onLimpiarCliente(ActionEvent actionEvent) {
+        txtRut.clear();
+        txtNombreCliente.clear();
+        txtTelefono.clear();
+        txtEmail.clear();
     }
 
 
