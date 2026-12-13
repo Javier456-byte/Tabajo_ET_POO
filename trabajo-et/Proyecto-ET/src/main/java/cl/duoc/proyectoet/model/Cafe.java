@@ -1,6 +1,11 @@
 package cl.duoc.proyectoet.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class Cafe implements IEtiquetable{
+
+    private static List<String> orgienesValidos = List.of("Colombia", "Brasil", "Etiopía", "Perú", "Guatemala");
     // atributos
     private String nombreVariedad;
     private String origen;
@@ -18,6 +23,10 @@ public abstract class Cafe implements IEtiquetable{
         return intensidad;
     }
 
+    //para combobox
+    public static List<String> getOrgienesValidos(){
+        return orgienesValidos;
+    }
 
     //setter
 
@@ -32,8 +41,18 @@ public abstract class Cafe implements IEtiquetable{
         this.nombreVariedad = nom;
     }
 
-    public void setOrigen(String origen) {
-        this.origen = origen;
+    public void setOrigen(String origen) throws ValidacionException{
+        if(origen == null || origen.trim().isEmpty()){
+            throw new ValidacionException("el origen no puede esatr vacio");
+        }
+        String ori = origen.trim();
+        for(String valido : orgienesValidos){
+            if(valido.equalsIgnoreCase(ori)){
+                this.origen = valido;
+                return;
+            }
+        }
+        throw new ValidacionException("origen no valido: tiene que ser Colombia, Brasil, Etiopía, Perú o Guatemala ");
     }
 
     public void setIntensidad(int intensidad) throws ValidacionException {
@@ -43,7 +62,7 @@ public abstract class Cafe implements IEtiquetable{
         this.intensidad = intensidad;
     }
 
-    public Cafe(String codigo, String nombreVariedad, String origen, int intensidad) throws ValidacionException {
+    public Cafe(String nombreVariedad, String origen, int intensidad) throws ValidacionException {
         this.setNombreVariedad(nombreVariedad);
         this.setOrigen(origen);
         this.setIntensidad(intensidad);
@@ -52,7 +71,7 @@ public abstract class Cafe implements IEtiquetable{
     }
 
     // metodos
-    public abstract int calcularPrecioTotal();
+    public abstract int calcularPrecioBase();
 
     public abstract String Tipo();
 
@@ -65,7 +84,7 @@ public abstract class Cafe implements IEtiquetable{
                 "\nOrigen: " + origen +
                 "\nIntensidad: " + intensidad +
                 //"\nDetalle: " + getDetalleEspecifico() +
-                "\nDetalle; $" + calcularPrecioTotal();
+                "\nDetalle; $" + calcularPrecioBase();
     }
 
     @Override
