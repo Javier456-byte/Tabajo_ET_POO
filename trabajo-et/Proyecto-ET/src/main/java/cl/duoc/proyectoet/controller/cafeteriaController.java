@@ -39,6 +39,18 @@ public class cafeteriaController {
     @FXML public TextField txtCantidadCajas;
     @FXML public ComboBox cmbCompatibilidad;
 
+
+    //pestaña de gestion
+    @FXML public TableView tablaPedidos;
+    @FXML public TableColumn colPedCodigo;
+    @FXML public TableColumn colPedCliente;
+    @FXML public TableColumn colPedTipo;
+    @FXML public TableColumn colPedVariedad;
+    @FXML public TableColumn colPedEstado;
+    @FXML public TableColumn colPedTotal;
+    @FXML public TextArea txtResumenPedido;
+
+
     //acciones de clientes
     public void onGuardarCliente(ActionEvent actionEvent) {
     }
@@ -52,5 +64,10 @@ public class cafeteriaController {
     }
     public void onLimpiarPedido(ActionEvent actionEvent) {
     }
-    
+
+    //accion gestion
+    public void onAvanzarEstado(ActionEvent actionEvent) {
+    }
+    public void onVerResumen(ActionEvent actionEvent) {
+    }
 }
