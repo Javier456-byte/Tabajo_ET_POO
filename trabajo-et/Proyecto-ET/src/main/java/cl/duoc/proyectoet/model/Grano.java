@@ -61,7 +61,7 @@ public class Grano extends Cafe {
     }
 
     @Override
-    public int calcularPrecioTotal() {
+    public int calcularPrecioBase() {
         int base = pesoGramos * precioGramo;
         int recargo = 0;
         if("oscuro".equals(tueste)) recargo = recargoOscuro;
