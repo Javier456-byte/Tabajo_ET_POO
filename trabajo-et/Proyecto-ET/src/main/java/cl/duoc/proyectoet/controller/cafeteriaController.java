@@ -1,10 +1,21 @@
 package cl.duoc.proyectoet.controller;
 
+import cl.duoc.proyectoet.model.Cliente;
+import cl.duoc.proyectoet.model.pedido;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 public class cafeteriaController {
+
+    //listas
+    private final ObservableList<Cliente> listaClientes = FXCollections.observableArrayList();
+    private final ObservableList<pedido> listaPedido = FXCollections.observableArrayList();
+
     //pestaña de clientes
     @FXML public TextField txtRut;
     @FXML public TextField txtNombreCliente;
@@ -13,41 +24,41 @@ public class cafeteriaController {
 
 
     //tabla y columnas de clientes
-    @FXML public TableView tablaClientes;
-    @FXML public TableColumn colRut;
-    @FXML public TableColumn colNombre;
-    @FXML public TableColumn colTelefono;
-    @FXML public TableColumn colEmail;
+    @FXML public TableView<Cliente> tablaClientes;
+    @FXML public TableColumn<Cliente, String> colRut;
+    @FXML public TableColumn<Cliente, String> colNombre;
+    @FXML public TableColumn<Cliente, Integer> colTelefono;
+    @FXML public TableColumn<Cliente, String> colEmail;
 
 
     //pestaña de pedido
     public TextField txtCodigoPedido;
-    public ComboBox cmbCliente;
+    public ComboBox<Cliente> cmbCliente;
     public TextField txtVariedad;
-    public ComboBox cmbOrigen;
-    public Spinner spnIntensidad;
-    public ComboBox cmbTipoCafe;
+    public ComboBox<String> cmbOrigen;
+    public Spinner<Integer> spnIntensidad;
+    public ComboBox<String> cmbTipoCafe;
     //cafe grano
     @FXML public TextField txtPesoGramos;
-    @FXML public ComboBox cmbTueste;
+    @FXML public ComboBox<String> cmbTueste;
 
     //cafe molido
     @FXML public TextField txtCantidadBolsas;
-    @FXML public ComboBox cmbMolienda;
+    @FXML public ComboBox<String> cmbMolienda;
 
     //cafe capsula
     @FXML public TextField txtCantidadCajas;
-    @FXML public ComboBox cmbCompatibilidad;
+    @FXML public ComboBox<String> cmbCompatibilidad;
 
 
     //pestaña de gestion
-    @FXML public TableView tablaPedidos;
-    @FXML public TableColumn colPedCodigo;
-    @FXML public TableColumn colPedCliente;
-    @FXML public TableColumn colPedTipo;
-    @FXML public TableColumn colPedVariedad;
-    @FXML public TableColumn colPedEstado;
-    @FXML public TableColumn colPedTotal;
+    @FXML public TableView<pedido> tablaPedidos;
+    @FXML public TableColumn<pedido, String> colPedCodigo;
+    @FXML public TableColumn<pedido, String> colPedCliente;
+    @FXML public TableColumn<pedido, String> colPedTipo;
+    @FXML public TableColumn<pedido, String> colPedVariedad;
+    @FXML public TableColumn<pedido, String> colPedEstado;
+    @FXML public TableColumn<pedido, Integer> colPedTotal;
     @FXML public TextArea txtResumenPedido;
 
 
@@ -69,5 +80,32 @@ public class cafeteriaController {
     public void onAvanzarEstado(ActionEvent actionEvent) {
     }
     public void onVerResumen(ActionEvent actionEvent) {
+    }
+
+    @FXML
+    public void Initialize(){
+        configurarTablas();
+        configurarControles();
+    }
+
+    private void configurarTablas(){
+        colRut.setCellValueFactory((data -> new SimpleStringProperty(data.getValue().getRut())));
+        colNombre.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getNombreCompleto()));
+        colTelefono.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getTelefono()).asObject());
+        colEmail.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEmail()));
+        tablaClientes.setItems(listaClientes);
+
+        colPedCodigo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCodigo()));
+        colPedCliente.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCliente().getNombreCompleto()));
+        colPedTipo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCafe().Tipo()));
+        colPedVariedad.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCafe().getNombreVariedad()));
+        colPedEstado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado()));
+        colPedTotal.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().calcularPrecioTotal()).asObject());
+        tablaPedidos.setItems(listaPedido);
+    }
+
+    private void configurarControles(){
+        cmbCliente.setItems(listaClientes);
+        cmb
     }
 }
