@@ -1,6 +1,6 @@
 package cl.duoc.proyectoet.model;
 
-public interface IEtiquetable {
+public abstract interface IEtiquetable {
     String generarEtiqueta();
     int estimarMinutosPreparacion();
 }
