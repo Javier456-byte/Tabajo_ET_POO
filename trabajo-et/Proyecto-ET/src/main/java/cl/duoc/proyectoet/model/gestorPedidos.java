@@ -73,8 +73,17 @@ public class gestorPedidos
         return null;
     }
 
-    public void avanzarEstado(String codigo) throws ValidacionException
+    public void avansarEstado(String codigo) throws ValidacionException
     {
-        
+        pedido pedido = buscarPedidoCodigo(codigo);
+        if(pedido == null)
+        {
+            throw new ValidacionException("no se encontro el codigo");
+        }
+        pedido.avanzarEstado();
+    }
+    public List<pedido> getPedidos()
+    {
+        return pedidos;
     }
 }
