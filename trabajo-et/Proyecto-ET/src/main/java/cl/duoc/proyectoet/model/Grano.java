@@ -55,7 +55,7 @@ public class Grano extends Cafe {
     @Override
     public String generarEtiqueta() {
         return super.generarEtiqueta() +
-                "\nTiempo estimado de preparación: " + estimarMinutosPreparacion() + " min";;
+                "\nTiempo estimado de preparación: " + estimarMinutosPreparacion() + " min";
     }
 
     @Override
