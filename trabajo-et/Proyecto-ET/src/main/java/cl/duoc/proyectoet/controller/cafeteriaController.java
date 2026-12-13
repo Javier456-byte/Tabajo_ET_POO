@@ -1,5 +1,6 @@
 package cl.duoc.proyectoet.controller;
 
+import cl.duoc.proyectoet.model.Cafe;
 import cl.duoc.proyectoet.model.Cliente;
 import cl.duoc.proyectoet.model.pedido;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -106,6 +107,7 @@ public class cafeteriaController {
 
     private void configurarControles(){
         cmbCliente.setItems(listaClientes);
-        cmb
+        cmbOrigen.setItems(FXCollections.observableArrayList(Cafe.getOrgienesValidos()));
+        
     }
 }
