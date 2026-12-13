@@ -1,6 +1,6 @@
 package cl.duoc.proyectoet.model;
 
-public class molido extends Pedido {
+public class molido extends Cafe {
     // atributos
     private int cantidadBolsas;
     private String molienda;
