@@ -1,6 +1,6 @@
 package cl.duoc.proyectoet.model;
 
-public class Grano extends Pedido{
+public class Grano extends Cafe {
     //atributos
     private int pesoGramos;
     private String tueste;
