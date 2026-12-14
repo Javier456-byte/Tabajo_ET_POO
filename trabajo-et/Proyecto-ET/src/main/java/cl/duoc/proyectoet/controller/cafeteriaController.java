@@ -12,9 +12,10 @@ import javafx.scene.layout.GridPane;
 
 public class cafeteriaController {
 
-    //listas
-    private final ObservableList<Cliente> listaClientes = FXCollections.observableArrayList();
-    private final ObservableList<pedido> listaPedido = FXCollections.observableArrayList();
+    //listas y gestor
+    private gestorPedidos gestor = new gestorPedidos();
+    private ObservableList<Cliente> listaClientes = FXCollections.observableArrayList();
+    private ObservableList<pedido> listaPedidos = FXCollections.observableArrayList();
 
     //pestaña de clientes
     @FXML public TextField txtRut;
@@ -65,18 +66,16 @@ public class cafeteriaController {
     @FXML public TextArea txtResumenPedido;
     @FXML public Label lblMensaje;
 
+    //se agrega el gestor
+
 
 
     //accion pedido
 
-    public void onRegistrarPedido(ActionEvent actionEvent) {
-    }
-    public void onLimpiarPedido(ActionEvent actionEvent) {
-    }
+
 
     //accion gestion
-    public void onAvanzarEstado(ActionEvent actionEvent) {
-    }
+
     public void onVerResumen(ActionEvent actionEvent) {
     }
 
@@ -99,7 +98,7 @@ public class cafeteriaController {
         colPedVariedad.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCafe().getNombreVariedad()));
         colPedEstado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado()));
         colPedTotal.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().calcularPrecioTotal()).asObject());
-        tablaPedidos.setItems(listaPedido);
+        tablaPedidos.setItems(listaPedidos);
     }
 
     private void configurarControles(){
@@ -117,28 +116,15 @@ public class cafeteriaController {
     //acciones de clientes
     public void onGuardarCliente(ActionEvent actionEvent) throws ValidacionException {
         try {
-            String rut = txtRut.getText();
-            String nombre = txtNombreCliente.getText();
-            String email = txtEmail.getText();
+            int telefono = parsearEntero(txtTelefono.getText(), "el telefono debe ser solo de numeros");
+            Cliente nuevoCliente = new Cliente(txtRut.getText(), txtNombreCliente.getText(), telefono, txtEmail.getText());
 
-            int telefono;
-            try {
-                telefono = Integer.parseInt(txtTelefono.getText().trim());
-            } catch (NumberFormatException e ){
-                throw new ValidacionException("el telefono de ser solo de numeros");
-            }
+            gestor.registrarCliente(nuevoCliente);
+            listaClientes.setAll(gestor.getClientes());
 
-            Cliente clienteNuevo = new Cliente(rut, nombre, telefono, email);
-
-            boolean existe = listaClientes.stream().anyMatch(c -> c.getRut().equalsIgnoreCase(clienteNuevo.getRut()));
-
-            if(existe){
-                throw new ValidacionException("ya hay un cliente con este rut" + rut);
-            }
-            listaClientes.add(clienteNuevo);
             onLimpiarCliente();
-            mostrarMensaje("cliente registrado" , false);
-        }catch (ValidacionException e){
+            mostrarMensaje("cliente registrado", false);
+        } catch (ValidacionException e) {
             mostrarMensaje(e.getMessage(), true);
         }
     }
@@ -149,7 +135,10 @@ public class cafeteriaController {
         txtEmail.clear();
     }
 
+
+
     //acciones del pedido
+    @FXML
     public void onCambiarTipoCafe(ActionEvent actionEvent) {
         String tipo = cmbTipoCafe.getValue();
 
@@ -167,7 +156,63 @@ public class cafeteriaController {
         panelCapsulas.setManaged(capsula);
     }
 
+    @FXML
+    public void onRegistrarPedido(ActionEvent actionEvent)
+    {
+        try{
+            Cafe cafe = crearCafe();
+            pedido nuevoPedido = new pedido(txtCodigoPedido.getText(), cmbCliente.getValue(), cafe);
 
+            gestor.registrarPedido(nuevoPedido);
+            listaPedidos.setAll(gestor.getPedidos());
+
+            onLimpiarCliente();
+            mostrarMensaje("pedido " + nuevoPedido.getCodigo() + "registrado, total " + nuevoPedido.calcularPrecioTotal(), false);
+        }catch (ValidacionException e){
+            mostrarMensaje(e.getMessage(), true);
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    @FXML
+    public void onLimpiarPedido(ActionEvent actionEvent)
+    {
+        txtCodigoPedido.clear();;
+        cmbCliente.setValue(null);
+        txtVariedad.clear();
+        cmbOrigen.setValue(null);
+        spnIntensidad.getValueFactory().setValue(5);
+        cmbTipoCafe.setValue(null);
+
+        txtPesoGramos.clear();
+        cmbTueste.setValue(null);
+        txtCantidadBolsas.clear();
+        cmbMolienda.setValue(null);
+        txtCantidadCajas.clear();
+        cmbCompatibilidad.setValue(null);
+
+        onCambiarTipoCafe();
+    }
+
+
+    @FXML
+    public void onAvanzarEstado(ActionEvent actionEvent) {
+    }
 
     //mostrar los mensajes
     private void mostrarMensaje(String texto, boolean error){
@@ -175,5 +220,13 @@ public class cafeteriaController {
         lblMensaje.setStyle(error
                 ? "-fx-text-fill: #C62828; -fx-font-weight: bold;"
                 : "-fx-text-fill: #2E7D32; -fx-font-weight: bold;");
+    }
+
+    private int parsearEntero(String texto, String error) throws ValidacionException{
+        try{
+            return Integer.parseInt(texto.trim());
+        }catch (NumberFormatException | NullPointerException e){
+            throw new ValidacionException(error);
+        }
     }
 }
