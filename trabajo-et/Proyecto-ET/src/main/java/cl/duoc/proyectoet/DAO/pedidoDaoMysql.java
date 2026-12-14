@@ -5,6 +5,7 @@ import cl.duoc.proyectoet.model.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -78,6 +79,32 @@ public class pedidoDaoMysql implements pedidoDAO{
                     + "(codigo, cliente_rut, estado, tipo_cafe, nombre_variedad, origen, intensidad, "
                     + "peso_gramos, tueste, cantidad_bolsas, molienda, cantidad_cajas, compatibilidad) "
                     + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+            PreparedStatement ps = conexion.prepareStatement(sql);
+
+            Cafe cafe = pedido.getCafe();
+
+            ps.setString(1, pedido.getCodigo());
+            ps.setString(2, pedido.getCliente().getRut());
+            ps.setString(3, pedido.getEstado());
+
+            if (cafe instanceof Grano){
+                Grano grano = (Grano) cafe;
+                ps.setString(4, "Grano");
+                ps.setString(5, cafe.getNombreVariedad());
+                ps.setString(6, cafe.getOrigen());
+                ps.setInt(7,cafe.getIntensidad());
+                ps.setInt(8, ((Grano) cafe).getPesoGramos());
+                ps.setString(9, ((Grano) cafe).getTueste());
+                ps.setNull(10, Types.INTEGER);
+                ps.setNull(11, Types.VARCHAR);
+                ps.setNull(12, Types.INTEGER);
+                ps.setNull(13, Types.VARCHAR);
+            } else if (cafe instanceof molido) {
+                molido molid = (molido) cafe;
+                ps.setString(4, "molido");
+                ps.setString
+            }
         }
     }
 
