@@ -66,18 +66,6 @@ public class cafeteriaController {
     @FXML public TextArea txtResumenPedido;
     @FXML public Label lblMensaje;
 
-    //se agrega el gestor
-
-
-
-    //accion pedido
-
-
-
-    //accion gestion
-
-    public void onVerResumen(ActionEvent actionEvent) {
-    }
 
     @FXML
     public void Initialize(){
@@ -136,7 +124,6 @@ public class cafeteriaController {
     }
 
 
-
     //acciones del pedido
     @FXML
     public void onCambiarTipoCafe(ActionEvent actionEvent) {
@@ -160,7 +147,7 @@ public class cafeteriaController {
     public void onRegistrarPedido(ActionEvent actionEvent)
     {
         try{
-            Cafe cafe = crearCafe();
+            Cafe cafe = cafeCrear();
             pedido nuevoPedido = new pedido(txtCodigoPedido.getText(), cmbCliente.getValue(), cafe);
 
             gestor.registrarPedido(nuevoPedido);
@@ -173,21 +160,29 @@ public class cafeteriaController {
         }
     }
 
+    private Cafe cafeCrear() throws ValidacionException
+    {
+        String variedad = txtVariedad.getText();
+        String origen = cmbOrigen.getValue();
+        int intensidad = spnIntensidad.getValue();
+        String tipo = cmbTipoCafe.getValue();
 
+        if(tipo == null){
+            throw new ValidacionException("el tipo de cade no puede estar vacio");
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+        if(tipo.equals("Grano")){
+            int peso = parsearEntero(txtPesoGramos.getText(), "el peso debe ser un numero entero");
+            return new Grano(variedad, origen, intensidad, peso, cmbTueste.getValue());
+        } else if (tipo.equals("Molido")) {
+            int bolsas = parsearEntero(txtCantidadBolsas.getText(), "la cantidad de bolsas debe ser un numero entero");
+            return new molido(variedad, origen, intensidad, bolsas, cmbMolienda.getValue());
+        } else if (tipo.equals("Capsulas")) {
+            int cajas = parsearEntero(txtCantidadCajas.getText(), "las cajas deben estar en numero entero");
+            return new capsulas(variedad, origen, intensidad, cajas, cmbCompatibilidad.getValue());
+        }
+        throw new ValidacionException("cafe no valido");
+    }
 
     @FXML
     public void onLimpiarPedido(ActionEvent actionEvent)
@@ -211,8 +206,30 @@ public class cafeteriaController {
 
 
     @FXML
-    public void onAvanzarEstado(ActionEvent actionEvent) {
+    public void onAvanzarEstado(ActionEvent actionEvent)
+    {
+        pedido selleccion = tablaPedidos.getSelectionModel().getSelectedItem();
+        if(selleccion == null)
+        {
+            mostrarMensaje("error selecione un pedido", true);
+            return;
+        }
+        try
+        {
+            gestor.avansarEstado(selleccion.getCodigo());
+            tablaPedidos.refresh();
+            txtResumenPedido.setText(selleccion.generarResumenPedido());
+            mostrarMensaje("pedido " + selleccion.getCodigo() + "esta " + selleccion.getEstado(), false);
+        }catch (ValidacionException e)
+        {
+            mostrarMensaje(e.getMessage(), true);
+        }
     }
+
+    @FXML
+    public void onVerResumen(ActionEvent actionEvent) {
+    }
+
 
     //mostrar los mensajes
     private void mostrarMensaje(String texto, boolean error){
