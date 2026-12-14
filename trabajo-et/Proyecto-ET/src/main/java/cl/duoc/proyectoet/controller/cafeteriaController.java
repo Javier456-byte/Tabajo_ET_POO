@@ -254,4 +254,13 @@ public class cafeteriaController {
             throw new ValidacionException(error);
         }
     }
+
+    public void onActualizarPedido(ActionEvent actionEvent) {
+    }
+
+    public void onEditarPedido(ActionEvent actionEvent) {
+    }
+
+    public void onEliminarPedido(ActionEvent actionEvent) {
+    }
 }
