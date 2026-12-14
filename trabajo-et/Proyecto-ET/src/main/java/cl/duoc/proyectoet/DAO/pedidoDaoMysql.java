@@ -183,7 +183,16 @@ public class pedidoDaoMysql implements pedidoDAO{
     }
 
     @Override
-    public void borrarPedido(pedido pedido) throws Exception {
+    public void borrarPedido(pedido pedido) throws Exception
+    {
+        try(Connection conexion = conexionBD.obtenConexion())
+        {
+            String sql = "DELETE FROM pedidos WHERE codigo = ?";
+            PreparedStatement ps = conexion.prepareStatement(sql);
 
+            ps.setString(1, pedido.getCodigo());
+            ps.executeUpdate();
+            conexion.close();
+        }
     }
 }
