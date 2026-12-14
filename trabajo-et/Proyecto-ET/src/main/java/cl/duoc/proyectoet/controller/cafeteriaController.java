@@ -178,7 +178,7 @@ public class cafeteriaController {
         } else if (tipo.equals("Molido")) {
             int bolsas = parsearEntero(txtCantidadBolsas.getText(), "la cantidad de bolsas debe ser un numero entero");
             return new molido(variedad, origen, intensidad, bolsas, cmbMolienda.getValue());
-        } else if (tipo.equals("Capsulas")) {
+        } else if (tipo.equals("Capsula")) {
             int cajas = parsearEntero(txtCantidadCajas.getText(), "las cajas deben estar en numero entero");
             return new capsulas(variedad, origen, intensidad, cajas, cmbCompatibilidad.getValue());
         }
