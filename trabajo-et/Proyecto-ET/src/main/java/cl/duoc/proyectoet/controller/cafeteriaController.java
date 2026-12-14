@@ -102,6 +102,7 @@ public class cafeteriaController {
     }
 
     //acciones de clientes
+    @FXML
     public void onGuardarCliente(ActionEvent actionEvent) throws ValidacionException {
         try {
             int telefono = parsearEntero(txtTelefono.getText(), "el telefono debe ser solo de numeros");
@@ -116,6 +117,7 @@ public class cafeteriaController {
             mostrarMensaje(e.getMessage(), true);
         }
     }
+    @FXML
     public void onLimpiarCliente(ActionEvent actionEvent) {
         txtRut.clear();
         txtNombreCliente.clear();
@@ -153,7 +155,7 @@ public class cafeteriaController {
             gestor.registrarPedido(nuevoPedido);
             listaPedidos.setAll(gestor.getPedidos());
 
-            onLimpiarCliente();
+            onLimpiarPedido();
             mostrarMensaje("pedido " + nuevoPedido.getCodigo() + "registrado, total " + nuevoPedido.calcularPrecioTotal(), false);
         }catch (ValidacionException e){
             mostrarMensaje(e.getMessage(), true);
@@ -227,9 +229,16 @@ public class cafeteriaController {
     }
 
     @FXML
-    public void onVerResumen(ActionEvent actionEvent) {
+    public void onVerResumen(ActionEvent actionEvent)
+    {
+        pedido seleccionado = tablaPedidos.getSelectionModel().getSelectedItem();
+        if(seleccionado == null){
+            mostrarMensaje("seleccione un pedido para verlo", true);
+            return;
+        }
+        txtResumenPedido.setText(seleccionado.generarResumenPedido());
+        mostrarMensaje("mostrando " + seleccionado.getCodigo(), false);
     }
-
 
     //mostrar los mensajes
     private void mostrarMensaje(String texto, boolean error){
