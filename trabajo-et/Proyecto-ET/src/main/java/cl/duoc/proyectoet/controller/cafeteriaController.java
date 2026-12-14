@@ -68,7 +68,7 @@ public class cafeteriaController {
 
 
     @FXML
-    public void Initialize(){
+    public void initialize(){
         configurarTablas();
         configurarControles();
     }
@@ -124,7 +124,6 @@ public class cafeteriaController {
         txtTelefono.clear();
         txtEmail.clear();
     }
-
 
     //acciones del pedido
     @FXML
