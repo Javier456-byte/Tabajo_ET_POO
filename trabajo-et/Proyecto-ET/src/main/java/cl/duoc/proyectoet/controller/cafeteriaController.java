@@ -118,7 +118,7 @@ public class cafeteriaController {
         }
     }
     @FXML
-    public void onLimpiarCliente(ActionEvent actionEvent) {
+    public void onLimpiarCliente() {
         txtRut.clear();
         txtNombreCliente.clear();
         txtTelefono.clear();
@@ -128,7 +128,7 @@ public class cafeteriaController {
 
     //acciones del pedido
     @FXML
-    public void onCambiarTipoCafe(ActionEvent actionEvent) {
+    public void onCambiarTipoCafe() {
         String tipo = cmbTipoCafe.getValue();
 
         boolean grano = "Grano".equals(tipo);
@@ -187,7 +187,7 @@ public class cafeteriaController {
     }
 
     @FXML
-    public void onLimpiarPedido(ActionEvent actionEvent)
+    public void onLimpiarPedido()
     {
         txtCodigoPedido.clear();;
         cmbCliente.setValue(null);
