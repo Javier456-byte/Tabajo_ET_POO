@@ -45,7 +45,7 @@ public class Grano extends Cafe {
     //constructor
 
 
-    public Grano(String nombreVariedad, String origen, int intensidad, Cliente cliente, int pesoGramos, String tueste) throws ValidacionException {
+    public Grano(String nombreVariedad, String origen, int intensidad, int pesoGramos, String tueste) throws ValidacionException {
         super(nombreVariedad, origen, intensidad);
         this.setPesoGramos(pesoGramos);
         this.setTueste(tueste);
