@@ -2,6 +2,7 @@ module cl.duoc.proyectoet {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.logging;
+    requires java.sql;
 
 
     opens cl.duoc.proyectoet to javafx.fxml;
