@@ -56,6 +56,10 @@ public class pedido {
         this.cafe = cafe;
     }
 
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+
     public void avanzarEstado() throws ValidacionException{
         int indiceActual = estadoValido.indexOf(this.estado);
         if(indiceActual >= estadoValido.size() - 1 ){
