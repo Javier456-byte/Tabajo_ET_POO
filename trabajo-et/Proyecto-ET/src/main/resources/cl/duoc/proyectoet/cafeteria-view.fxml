@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="620.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.proyectoet.controller.cafeteriaController">
+
+    <!-- Encabezado -->
+    <top>
+        <VBox spacing="4" style="-fx-background-color: #3E2723; -fx-padding: 15;">
+            <Label style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="Bruma Austral " />
+        </VBox>
+    </top>
+
+    <!-- Contenido principal en pestañas -->
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+
+            <!-- PESTAÑA 1: CLIENTES -->
+            <Tab text="1 Clientes">
+                <VBox spacing="12">
+                    <padding>
+                        <Insets bottom="15" left="15" right="15" top="15" />
+                    </padding>
+
+                    <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Registrar Nuevo Cliente" />
+
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="RUT:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtRut" prefWidth="220" promptText="Ej: 12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Nombre completo:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtNombreCliente" prefWidth="250" promptText="Ej: Ana Pérez" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                        <Label text="Teléfono (9 dígitos):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtTelefono" promptText="Ej: 912345678" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Email:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtEmail" promptText="Ej: ana@correo.cl" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                  <columnConstraints>
+                     <ColumnConstraints />
+                     <ColumnConstraints />
+                     <ColumnConstraints />
+                     <ColumnConstraints />
+                  </columnConstraints>
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
+                    </GridPane>
+
+                    <HBox spacing="10">
+                        <Button onAction="#onGuardarCliente" style="-fx-background-color: #5D4037; -fx-text-fill: white;" text="Guardar Cliente" />
+                        <Button onAction="#onLimpiarCliente" text="Limpiar" />
+                    </HBox>
+
+                    <Separator />
+
+                    <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Clientes Registrados" />
+                    <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colRut" prefWidth="130" text="RUT" />
+                            <TableColumn fx:id="colNombre" prefWidth="260" text="Nombre Completo" />
+                            <TableColumn fx:id="colTelefono" prefWidth="130" text="Teléfono" />
+                            <TableColumn fx:id="colEmail" prefWidth="280" text="Email" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- PESTAÑA 2: NUEVO PEDIDO -->
+           
