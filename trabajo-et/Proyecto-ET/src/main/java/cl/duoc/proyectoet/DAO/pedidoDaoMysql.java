@@ -15,7 +15,9 @@ public class pedidoDaoMysql implements pedidoDAO{
         List<pedido> lista = new ArrayList<>();
 
         try(Connection conexion = conexionBD.obtenConexion()) {
-            String sql = "SELECT * FROM pedidos ORDER BY codigo ASC";
+            String sql = "SELECT * FROM pedidos"
+                    + "INNER JOIN clientes c ON  pedidos.cliente_rut = c.rut"
+                    +"ORDER BY pedidos.codigo ASC";
 
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
@@ -44,7 +46,7 @@ public class pedidoDaoMysql implements pedidoDAO{
                     if(tueste == null || tueste.trim().isEmpty()){
                         tueste = "medio";
                     }
-                    cafe = new molido(variedad, origen, intensidad, peso, tueste);
+                    cafe = new Grano(variedad, origen, intensidad, peso, tueste);
 
                 }else if ("molido".equalsIgnoreCase(tipo)){
                     int bolsa = rs.getObject("cantidad_bolsas") != null ? rs.getInt("cantidad_bolsas") : 1;
@@ -132,7 +134,7 @@ public class pedidoDaoMysql implements pedidoDAO{
     {
         try (Connection conexion = conexionBD.obtenConexion())
         {
-            String sql = "UPTADE pedidos SET cliente_rut = ?, estado = ?, tipo_cafe = ?, nombre_variedad = ?, "
+            String sql = "UPDATE pedidos SET cliente_rut = ?, estado = ?, tipo_cafe = ?, nombre_variedad = ?, "
                     + "origen = ?, intensidad = ?, peso_gramos = ?, tueste = ?, cantidad_bolsas = ?, molienda = ?, cantidad_cajas = ?, compatibilidad = ?, "
                     + "WHERE codigo = ?";
 
