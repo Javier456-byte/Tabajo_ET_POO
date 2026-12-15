@@ -57,7 +57,10 @@ public class pedido {
     }
 
     public void setEstado(String estado) {
-        this.estado = estado;
+        if(estado != null && !estado.trim().isEmpty())
+        {
+            this.estado = estado.trim();
+        }
     }
 
     public void avanzarEstado() throws ValidacionException{
