@@ -184,5 +184,5 @@ public class gestorPedidos
             throw new ValidacionException("no se pudo eliminar de la bd"+ e.getMessage());
         }
     }
-    
+
 }
