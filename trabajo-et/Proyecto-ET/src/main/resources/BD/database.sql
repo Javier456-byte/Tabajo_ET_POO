@@ -5,7 +5,7 @@ CREATE DATABASE IF NOT EXISTS bruma_austral_db
 USE bruma_austral_db;
 
 CREATE TABLE clientes (
-                          rut VARCHAR(15) PRIMARY KEY,              
+                          rut VARCHAR(15) PRIMARY KEY,
                           nombre_completo VARCHAR(100) NOT NULL,
                           telefono INT NOT NULL,
                           email VARCHAR(100) NOT NULL
