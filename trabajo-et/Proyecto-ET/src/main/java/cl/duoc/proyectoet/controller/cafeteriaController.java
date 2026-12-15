@@ -221,7 +221,7 @@ public class cafeteriaController {
 
         onCambiarTipoCafe();
 
-        txtCodigoPedido.setEditable(true);
+        txtCodigoPedido.setEditable(false);
         pedidoEditar = null;
     }
 
@@ -302,7 +302,28 @@ public class cafeteriaController {
         }
     }
 
-    public void onEditarPedido(ActionEvent actionEvent) {
+    public void onEditarPedido(ActionEvent actionEvent)
+    {
+        pedido seleccion = tablaPedidos.getSelectionModel().getSelectedItem();
+        if(seleccion == null)
+        {
+            mostrarMensaje("la selleccion es nula", true);
+        }
+        pedidoEditar = seleccion;
+        cargarEnFormulario();
+    }
+    public void cargarEnFormulario(pedido pedido)
+    {
+        txtCodigoPedido.setText(pedido.getCodigo());
+        for(Cliente cliente : listaClientes)
+        {
+            if(cliente.getRut().equalsIgnoreCase(pedido.getCliente().getRut()))
+            {
+                cmbCliente.setValue(cliente);
+                return;
+            }
+        }
+
     }
 
     public void onEliminarPedido(ActionEvent actionEvent)
