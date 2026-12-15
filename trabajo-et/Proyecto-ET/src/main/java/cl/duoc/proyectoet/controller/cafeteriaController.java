@@ -71,6 +71,21 @@ public class cafeteriaController {
     public void initialize(){
         configurarTablas();
         configurarControles();
+        cargarDatosIni();
+    }
+
+    public void cargarDatosIni()
+    {
+        try
+        {
+            gestor.cargarDatos();
+            listaClientes.setAll(gestor.getClientes());
+            listaPedidos.setAll(gestor.getPedidos());
+            mostrarMensaje("datos de la bd", false);
+        }catch (ValidacionException e)
+        {
+            mostrarMensaje(e.getMessage(), true);
+        }
     }
 
     private void configurarTablas(){
