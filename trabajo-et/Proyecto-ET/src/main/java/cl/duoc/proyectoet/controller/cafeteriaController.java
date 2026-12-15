@@ -13,7 +13,7 @@ import javafx.scene.layout.GridPane;
 public class cafeteriaController {
 
     //listas y gestor
-    private gestorPedidos gestor = new gestorPedidos();
+    private gestorPedidos gestor = gestorPedidos.getInstancia();
     private ObservableList<Cliente> listaClientes = FXCollections.observableArrayList();
     private ObservableList<pedido> listaPedidos = FXCollections.observableArrayList();
 
