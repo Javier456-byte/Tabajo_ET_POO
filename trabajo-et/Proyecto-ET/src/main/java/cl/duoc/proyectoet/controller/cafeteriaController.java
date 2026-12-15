@@ -104,6 +104,41 @@ public class cafeteriaController {
         colPedEstado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado()));
         colPedTotal.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().calcularPrecioTotal()).asObject());
         tablaPedidos.setItems(listaPedidos);
+
+        tablaPedidos.setRowFactory(tv -> new TableRow<pedido>(){
+            @Override
+            protected void updateItem(pedido item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null || item.getEstado() == null) {
+                    setStyle("");
+                    return;
+                }
+                String estado = item.getEstado().trim().toLowerCase();
+                String colorFondo;
+                if (estado.contains("pendiente") || estado.contains("recibido") || estado.contains("registrado")) {
+                    // amarillo
+                    colorFondo = "#FFF9C4";
+                } else if (estado.contains("prepar") || estado.contains("proceso")) {
+                    // naranja
+                    colorFondo = "#FFE0B2";
+                } else if (estado.contains("listo")) {
+                    // celeste
+                    colorFondo = "#BBDEFB";
+                } else if (estado.contains("entregado")) {
+                    // verde
+                    colorFondo = "#C8E6C9";
+                } else {
+                    // gris
+                    colorFondo = "#F5F5F5";
+                }
+
+                if (isSelected()) {
+                    setStyle("-fx-background-color: " + colorFondo + "; -fx-border-color: #1565C0; -fx-border-width: 1.5; -fx-font-weight: bold;");
+                } else {
+                    setStyle("-fx-background-color: " + colorFondo + ";");
+                }
+            }
+        });
     }
 
     private void configurarControles(){
