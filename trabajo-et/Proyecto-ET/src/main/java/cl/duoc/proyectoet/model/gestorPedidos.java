@@ -171,6 +171,18 @@ public class gestorPedidos
 
     public void eliminarPedido(pedido pedido) throws ValidacionException
     {
-
+        if(pedido == null)
+        {
+            throw new ValidacionException("el pedido esta nulo");
+        }
+        try
+        {
+            pedidoDao.borrarPedido(pedido);
+            pedidos.remove(pedido);
+        }catch (Exception e)
+        {
+            throw new ValidacionException("no se pudo eliminar de la bd"+ e.getMessage());
+        }
     }
+    
 }
