@@ -16,6 +16,9 @@ public class gestorPedidos
     private final clienteDao clienteDao;
     private final pedidoDAO pedidoDao;
 
+    private static int max_pedidos = 5;
+
+
     public gestorPedidos()
     {
         this.clientes = new ArrayList<>();
@@ -95,6 +98,7 @@ public class gestorPedidos
         {
             throw new ValidacionException("el codigo ya esta registrado");
         }
+        validarLimite(pedido.getCliente(), null);
         try
         {
             pedidoDao.gusrdarPedido(pedido);
@@ -159,6 +163,7 @@ public class gestorPedidos
         {
             throw new ValidacionException("no se encontro el pedido");
         }
+        validarLimite(pedidoActu.getCliente(), pedidoActu.getCodigo());
         try
         {
             pedidoDao.actualizarPedido(pedidoActu);
@@ -182,6 +187,27 @@ public class gestorPedidos
         }catch (Exception e)
         {
             throw new ValidacionException("no se pudo eliminar de la bd"+ e.getMessage());
+        }
+    }
+
+    private void validarLimite(Cliente cliente, String codigoPedidoExcluir) throws ValidacionException
+    {
+        if(cliente == null)
+        {
+            throw new ValidacionException("debe seleccionar un cliente");
+        }
+        int pedidoCliente = 0;
+        for(pedido pedido : pedidos)
+        {
+            if(codigoPedidoExcluir != null && pedido.getCodigo().equalsIgnoreCase(codigoPedidoExcluir)){
+                continue;
+            }
+            if(pedido.getCliente() != null && pedido.getCliente().getRut().equalsIgnoreCase(cliente.getRut())){
+                pedidoCliente++;
+            }
+        }
+        if(pedidoCliente >= max_pedidos){
+            throw new ValidacionException("no se puede registrar el pedido el cliente: " + cliente.getNombreCompleto() + " ya alcanzo su limite de pedidos: " + max_pedidos);
         }
     }
 
