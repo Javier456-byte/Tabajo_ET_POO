@@ -1,17 +1,49 @@
 package cl.duoc.proyectoet.model;
 
+import cl.duoc.proyectoet.DAO.clienteDao;
+import cl.duoc.proyectoet.DAO.clienteDaoMysql;
+import cl.duoc.proyectoet.DAO.pedidoDAO;
+import cl.duoc.proyectoet.DAO.pedidoDaoMysql;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class gestorPedidos
 {
+    private static gestorPedidos instancia;
     private final List<Cliente> clientes;
     private final List<pedido> pedidos;
+    private final clienteDao clienteDao;
+    private final pedidoDAO pedidoDao;
 
     public gestorPedidos()
     {
         this.clientes = new ArrayList<>();
         this.pedidos = new ArrayList<>();
+        this.clienteDao = new clienteDaoMysql();
+        this.pedidoDao = new pedidoDaoMysql();
+    }
+
+    public static synchronized gestorPedidos getInstancia() {
+        if(instancia == null){
+            instancia = new gestorPedidos();
+        }
+        return instancia;
+    }
+
+    public void cargarDatos() throws ValidacionException
+    {
+        try
+        {
+            clientes.clear();
+            clientes.addAll(clienteDao.cargarClientes());
+
+            pedidos.clear();
+            pedidos.addAll(pedidoDao.cargarPedido());
+        } catch (Exception e)
+        {
+            throw new ValidacionException("error al cargar los datos" + e.getMessage());
+        }
     }
 
     //registro de los clientes
@@ -25,7 +57,14 @@ public class gestorPedidos
         {
             throw new ValidacionException("el rut del cliente ya existe");
         }
-        clientes.add(cliente);
+        try
+        {
+            clienteDao.guardarCliente(cliente);
+            clientes.add(cliente);
+        }catch (Exception e)
+        {
+            throw new ValidacionException("error al guardad cliente en bd" + e.getMessage());
+        }
     }
     public Cliente buscarClienteRut(String rut)
     {
@@ -56,7 +95,14 @@ public class gestorPedidos
         {
             throw new ValidacionException("el codigo ya esta registrado");
         }
-        pedidos.add(pedido);
+        try
+        {
+            pedidoDao.gusrdarPedido(pedido);
+            pedidos.add(pedido);
+        }catch (Exception e)
+        {
+            throw new ValidacionException("error al guardar el pedido en bd" + e.getMessage());
+        }
     }
 
     public pedido buscarPedidoCodigo(String codigo)
@@ -81,9 +127,50 @@ public class gestorPedidos
             throw new ValidacionException("no se encontro el codigo");
         }
         pedido.avanzarEstado();
+        try
+        {
+            pedidoDao.actualizarPedido(pedido);
+        }catch (Exception e)
+        {
+            throw new ValidacionException("error al actualizar estado de bd" + e.getMessage());
+        }
     }
     public List<pedido> getPedidos()
     {
         return pedidos;
+    }
+
+    public void actualizarPedido(pedido pedidoActu) throws ValidacionException
+    {
+        if(pedidoActu == null)
+        {
+            throw new ValidacionException("el pedido no puede ser nulo");
+        }
+        int ind = -1;
+        for(int i = 0; i < pedidos.size(); i++)
+        {
+            if(pedidos.get(i).getCodigo().equalsIgnoreCase(pedidoActu.getCodigo()))
+            {
+                ind = i;
+                break;
+            }
+        }
+        if(ind == -1)
+        {
+            throw new ValidacionException("no se encontro el pedido");
+        }
+        try
+        {
+            pedidoDao.actualizarPedido(pedidoActu);
+            pedidos.set(ind,pedidoActu);
+        }catch (Exception e)
+        {
+            throw new ValidacionException("error al actualizar"+ e.getMessage());
+        }
+    }
+
+    public void eliminarPedido(pedido pedido) throws ValidacionException
+    {
+
     }
 }
