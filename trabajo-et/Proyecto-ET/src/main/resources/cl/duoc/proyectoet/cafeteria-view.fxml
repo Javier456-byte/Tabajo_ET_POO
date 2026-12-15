@@ -70,4 +70,152 @@
             </Tab>
 
             <!-- PESTAÑA 2: NUEVO PEDIDO -->
-           
+            <Tab text="2 Nuevo Pedido">
+                <VBox spacing="12">
+                    <padding>
+                        <Insets bottom="15" left="15" right="15" top="15" />
+                    </padding>
+
+                    <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Datos del Encargo" />
+
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Código (CAF-XXXX):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtCodigoPedido" prefWidth="200" promptText="Ej: CAF-1001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Cliente:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="cmbCliente" prefWidth="260" promptText="Seleccione un cliente" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                        <Label text="Variedad:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtVariedad" promptText="Ej: Geisha" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Origen:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cmbOrigen" prefWidth="260" promptText="Seleccione origen" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                        <Label text="Intensidad (1-10):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <Spinner fx:id="spnIntensidad" prefWidth="100" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label text="Tipo de Café:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                        <ComboBox fx:id="cmbTipoCafe" onAction="#onCambiarTipoCafe" prefWidth="260" promptText="Seleccione tipo" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                        <columnConstraints>
+                            <ColumnConstraints />
+                            <ColumnConstraints />
+                            <ColumnConstraints />
+                            <ColumnConstraints />
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints />
+                            <RowConstraints />
+                            <RowConstraints />
+                        </rowConstraints>
+                    </GridPane>
+
+                    <Separator />
+
+                    <!-- Panel dinámico según el tipo de café -->
+                    <StackPane alignment="TOP_LEFT">
+                        <!-- Opciones para GRANO -->
+                        <GridPane fx:id="panelGrano" hgap="10" managed="false" vgap="10" visible="false">
+                            <Label text="Peso en gramos (250-5000):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="txtPesoGramos" prefWidth="150" promptText="Ej: 500" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Nivel de tueste:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                            <ComboBox fx:id="cmbTueste" prefWidth="200" promptText="Seleccione tueste" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                            <columnConstraints>
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+
+                        <!-- Opciones para MOLIDO -->
+                        <GridPane fx:id="panelMolido" hgap="10" managed="false" vgap="10" visible="false">
+                            <Label text="Cantidad bolsas 250g (1-20):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="txtCantidadBolsas" prefWidth="150" promptText="Ej: 2" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Tipo de molienda:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                            <ComboBox fx:id="cmbMolienda" prefWidth="200" promptText="Seleccione molienda" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                            <columnConstraints>
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+
+                        <!-- Opciones para CÁPSULAS -->
+                        <GridPane fx:id="panelCapsulas" hgap="10" managed="false" vgap="10" visible="false">
+                            <Label text="Cantidad cajas 10u (1-15):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="txtCantidadCajas" prefWidth="150" promptText="Ej: 3" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Compatibilidad:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                            <ComboBox fx:id="cmbCompatibilidad" prefWidth="200" promptText="Seleccione compatibilidad" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                            <columnConstraints>
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+                    </StackPane>
+
+                    <HBox spacing="10">
+                        <Button onAction="#onRegistrarPedido" style="-fx-background-color: #5D4037; -fx-text-fill: white;" text="Registrar Pedido" />
+                        <Button onAction="#onActualizarPedido" style="-fx-background-color: #1565C0; -fx-text-fill: white;" text="Actualizar Pedido" />
+                        <Button onAction="#onLimpiarPedido" text="Limpiar" />
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- PESTAÑA 3: GESTIÓN DE PEDIDOS -->
+            <Tab text="3 Gestión de Pedidos">
+                <VBox spacing="12">
+                    <padding>
+                        <Insets bottom="15" left="15" right="15" top="15" />
+                    </padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Pedidos Registrados" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button onAction="#onAvanzarEstado" style="-fx-background-color: #2E7D32; -fx-text-fill: white;" text="Avanzar Estado" />
+                        <Button onAction="#onEditarPedido" style="-fx-background-color: #1565C0; -fx-text-fill: white;" text="Editar Pedido" />
+                        <Button onAction="#onEliminarPedido" style="-fx-background-color: #C62828; -fx-text-fill: white;" text="Eliminar Pedido" />
+                        <Button onAction="#onVerResumen" text="Ver Etiqueta / Resumen" />
+                    </HBox>
+
+                    <TableView fx:id="tablaPedidos" prefHeight="250" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colPedCodigo" prefWidth="100" text="Código" />
+                            <TableColumn fx:id="colPedCliente" prefWidth="180" text="Cliente" />
+                            <TableColumn fx:id="colPedTipo" prefWidth="90" text="Tipo" />
+                            <TableColumn fx:id="colPedVariedad" prefWidth="150" text="Variedad" />
+                            <TableColumn fx:id="colPedEstado" prefWidth="130" text="Estado" />
+                            <TableColumn fx:id="colPedTotal" prefWidth="110" text="Total ($)" />
+                        </columns>
+                    </TableView>
+
+                    <Label style="-fx-font-weight: bold;" text="Detalle / Etiqueta del Pedido Seleccionado:" />
+                    <TextArea fx:id="txtResumenPedido" editable="false" prefHeight="140" promptText="Seleccione un pedido de la tabla y presione 'Ver Etiqueta / Resumen'..." />
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <!-- Barra de estado inferior para mensajes -->
+    <bottom>
+        <HBox style="-fx-background-color: #EFEBE9; -fx-padding: 8 15 8 15;">
+            <Label fx:id="lblMensaje" style="-fx-font-weight: bold;" text="Listo." />
+        </HBox>
+    </bottom>
+
+</BorderPane>
