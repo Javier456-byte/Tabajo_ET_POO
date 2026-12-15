@@ -310,7 +310,10 @@ public class cafeteriaController {
             mostrarMensaje("la selleccion es nula", true);
         }
         pedidoEditar = seleccion;
-        cargarEnFormulario();
+        cargarEnFormulario(seleccion);
+        txtCodigoPedido.setDisable(true);
+
+        mostrarMensaje("editando el pedido, modifique elementos de pestaña 2", false);
     }
     public void cargarEnFormulario(pedido pedido)
     {
@@ -320,10 +323,34 @@ public class cafeteriaController {
             if(cliente.getRut().equalsIgnoreCase(pedido.getCliente().getRut()))
             {
                 cmbCliente.setValue(cliente);
-                return;
+                break;
             }
         }
+        Cafe cafe = pedido.getCafe();
+        txtVariedad.setText(cafe.getNombreVariedad());
+        cmbOrigen.setValue(cafe.getOrigen());
+        spnIntensidad.getValueFactory().setValue(cafe.getIntensidad());
 
+        if(cafe instanceof Grano)
+        {
+            Grano grano = (Grano) cafe;
+            cmbTipoCafe.setValue("Grano");
+            onCambiarTipoCafe();
+            txtPesoGramos.setText(String.valueOf(grano.getPesoGramos()));
+            cmbTueste.setValue(grano.getTueste());
+        } else if (cafe instanceof molido) {
+            molido molido = (cl.duoc.proyectoet.model.molido) cafe;
+            cmbTipoCafe.setValue("Molido");
+            onCambiarTipoCafe();
+            txtCantidadBolsas.setText(String.valueOf(molido.getCantidadBolsas()));
+            cmbMolienda.setValue(molido.getMolienda());
+        } else if (cafe instanceof capsulas) {
+            capsulas capsula = (capsulas) cafe;
+            cmbTipoCafe.setValue("Capsula");
+            onCambiarTipoCafe();
+            txtCantidadCajas.setText(String.valueOf(capsula.getCantidadCajas()));
+            cmbCompatibilidad.setValue(capsula.getCompatibilidad());
+        }
     }
 
     public void onEliminarPedido(ActionEvent actionEvent)
