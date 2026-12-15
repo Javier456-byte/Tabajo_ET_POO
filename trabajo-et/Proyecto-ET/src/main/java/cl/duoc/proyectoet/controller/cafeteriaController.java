@@ -221,7 +221,7 @@ public class cafeteriaController {
 
         onCambiarTipoCafe();
 
-        txtCodigoPedido.setEditable(false);
+        txtCodigoPedido.setDisable(false);
         pedidoEditar = null;
     }
 
@@ -308,6 +308,7 @@ public class cafeteriaController {
         if(seleccion == null)
         {
             mostrarMensaje("la selleccion es nula", true);
+            return;
         }
         pedidoEditar = seleccion;
         cargarEnFormulario(seleccion);
@@ -359,6 +360,7 @@ public class cafeteriaController {
             pedido selleccion = tablaPedidos.getSelectionModel().getSelectedItem();
             if (selleccion == null) {
                 mostrarMensaje("selecciona un pedido primero", true);
+                return;
             }
             gestor.eliminarPedido(selleccion);
 
