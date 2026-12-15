@@ -17,6 +17,8 @@ public class cafeteriaController {
     private ObservableList<Cliente> listaClientes = FXCollections.observableArrayList();
     private ObservableList<pedido> listaPedidos = FXCollections.observableArrayList();
 
+    private pedido pedidoEditar = null;
+
     //pestaña de clientes
     @FXML public TextField txtRut;
     @FXML public TextField txtNombreCliente;
@@ -218,6 +220,9 @@ public class cafeteriaController {
         cmbCompatibilidad.setValue(null);
 
         onCambiarTipoCafe();
+
+        txtCodigoPedido.setEditable(true);
+        pedidoEditar = null;
     }
 
 
@@ -270,12 +275,52 @@ public class cafeteriaController {
         }
     }
 
-    public void onActualizarPedido(ActionEvent actionEvent) {
+    public void onActualizarPedido(ActionEvent actionEvent)
+    {
+        if(pedidoEditar == null)
+        {
+            mostrarMensaje("seleciona un pedido primero", true);
+            return;
+        }
+        try
+        {
+            Cafe cafeActualizar = cafeCrear();
+            pedido pedidoActualizar = new pedido(pedidoEditar.getCodigo(), cmbCliente.getValue(), cafeActualizar);
+
+            //estado antes de editar
+            pedidoActualizar.setEstado(pedidoEditar.getEstado());
+
+            gestor.actualizarPedido(pedidoActualizar);
+            listaPedidos.setAll(gestor.getPedidos());
+            tablaPedidos.refresh();
+
+            onLimpiarPedido();
+            mostrarMensaje("pedido" + pedidoActualizar.getCodigo() +"actualizado", false);
+        }catch (ValidacionException e)
+        {
+            mostrarMensaje(e.getMessage(), true);
+        }
     }
 
     public void onEditarPedido(ActionEvent actionEvent) {
     }
 
-    public void onEliminarPedido(ActionEvent actionEvent) {
+    public void onEliminarPedido(ActionEvent actionEvent)
+    {
+        try {
+            pedido selleccion = tablaPedidos.getSelectionModel().getSelectedItem();
+            if (selleccion == null) {
+                mostrarMensaje("selecciona un pedido primero", true);
+            }
+            gestor.eliminarPedido(selleccion);
+
+            listaPedidos.setAll(gestor.getPedidos());
+            onLimpiarPedido();
+            txtResumenPedido.clear();
+            mostrarMensaje("pedido eliminado", false);
+        }catch (ValidacionException e)
+        {
+            mostrarMensaje("error validacion" + e.getMessage(), true);
+        }
     }
 }
